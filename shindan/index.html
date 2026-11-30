@@ -114,7 +114,8 @@
       <p class="note">
         ・<strong>診断内容にかかる個人情報は取得しません。</strong><br>
         ・「親御さんが危ない」「終活が必要」といったことを判定するものではありません。<br>
-        ・これは医療・心理・法律上の判断ではありません。くわしいことは、専門家や公的な窓口にご相談ください。
+        ・これは医療・心理・法律上の判断ではありません。くわしいことは、専門家や公的な窓口にご相談ください。<br>
+        ・このページは、閲覧のようすを Google アナリティクスで記録しています。くわしくは<a href="https://cotonoha.link/privacy.html" style="color:var(--gold)">プライバシーポリシー</a>をご覧ください。
       </p>
     </details>
     <p class="center" style="margin-bottom:0;margin-top:22px"><button class="btn" id="start">はじめる</button></p>
@@ -159,12 +160,10 @@
       </p>
     </div>
 
-    <p class="center" style="margin-top:22px">
-      <button class="btn ghost" id="again">もう一度やってみる</button>
-    </p>
-
     <!-- ⚠ 2026-11-30、はじめの画面からここへ移した注意書き（オーナー指示）。
-         はじめの画面には2行だけ残し、全文は「くわしい注意書き」で開けるようにしてある。 -->
+         はじめの画面には2行だけ残し、全文は「くわしい注意書き」で開けるようにしてある。
+         ⚠ 同日の検証を受けて、「もう一度やってみる」ボタンより前に移した。
+            締めのボタンの後ろにあると、読まれずに離れる道ができるため。 -->
     <div class="card">
       <h3 style="margin-top:0;font-family:var(--serif);color:var(--gold)">このチェックについて</h3>
       <p class="note" style="margin:0">
@@ -174,7 +173,16 @@
         ・このチェックは、回答の傾向をもとに「最初に整理するとよいこと」をお伝えするものです。<br>
         ・これは医療・心理・法律上の判断ではありません。個別のご事情については、専門家や公的な窓口にご相談ください。
       </p>
+      <p class="note" style="margin:12px 0 0">
+        このページは、閲覧のようすを Google アナリティクスで記録しています。くわしくは
+        <a href="https://cotonoha.link/privacy.html" style="color:var(--gold);border-bottom:1px solid var(--line);text-decoration:none">プライバシーポリシー</a>
+        をご覧ください。
+      </p>
     </div>
+
+    <p class="center" style="margin-top:22px">
+      <button class="btn ghost" id="again">もう一度やってみる</button>
+    </p>
 
     <div class="card">
       <h3 style="margin-top:0;font-family:var(--serif);color:var(--gold)">ことのは法務ラボについて</h3>
@@ -267,11 +275,20 @@ const QUESTIONS = [
 ];
 
 // ⚠ 2026-11-30、実際に出す6つ。
-//    A（話す）＝親御さんの希望 ／ B（知る）＝いまの暮らしと相談先 ／ C（そなえる）＝お金と契約。
+//    A（話す）＝親御さんの希望 ／ B（知る）＝いまの暮らしと体のこと ／ C（そなえる）＝お金と契約。
 //    キット①②③の中身に、いちばん近いものを2つずつ選びました。
-//    「当てはまらない」の選択肢がある質問（B6・C2・C6）は、6問版では使っていません。
-//    6問では、1つ抜けると領域の点が比べられなくなるためです。
-const USE = ["A1","A3","B1","B5","C1","C3"];
+//
+//    ⚠「当てはまらない」の選択肢がある質問（B6・C2・C6）は、6問版では使いません。
+//      6問では、1つ抜けると領域の点が比べられなくなるためです。
+//      （ひとつ抜けても比べられるよう、点は「2問ぶんに直した点」にそろえてあります。
+//        それでも、残り1問だけで領域を代表させるのは粗いので、使いません）
+//
+//    ⚠ 2026-11-30 の検証を受けて、2つ差し替えました。
+//      A3 → A2 ：結果Aの「最初の一歩」が A2 の中身（これからも続けたいこと）だったため。
+//                 聞いていないことを「一歩」として出していた。
+//      B5 → B2 ：B5（どこに相談すればよいか）の答えを、結果の画面で全員に無料で出している
+//                 （地域包括支援センター等）。同じページで埋めている穴を、振り分けに使っていた。
+const USE = ["A1","A2","B1","B2","C1","C3"];
 
 const CHOICES = [
   {label:"よく分かっている", score:0},
@@ -395,19 +412,29 @@ function answer(score){
 // 各領域の点を「2問ぶんに直した点（0〜6点）」にそろえて比べます。
 // （1問でも「当てはまらない」で抜けたときに、領域どうしが比べられなくなるのを防ぐため）
 //
-//   ① 3つの領域ぜんぶが 2点以下 → E（いま急いで整理することはなさそう）
+//   ① 6問ぜんぶが「よく分かっている」か「だいたい分かっている」→ E
+//      ⚠ 2026-11-30 の検証を受けて直しました。
+//        それまでは「3領域とも2点以下」。この書き方だと、6問のうち3問に
+//        「あまり分かっていない」と答えた人まで E（急がなくてよい）になっていました。
+//        オーナーの言葉は「ほぼわかっている人は不要」。
+//        「ひとつも『あまり』『分かっていない』が無いこと」が、その言葉のとおりです。
 //   ② 5点以上の領域が2つ以上    → D（④まるごと）
 //   ③ 最高点が2領域以上で並び、その点が4点以上 → D（④まるごと）
 //   ④ それ以外 → 最高点の領域（①話す／②知る／③そなえる）
 //      低い点で並んだときは、話す → 知る → そなえる の順にします。
 //      ⚠ この順番は西野が決めたものです。変えたいときは SORT_ORDER を書き替えてください。
+//
+//   ⚠ しきい値「5点」「4点」の根拠：
+//     1領域は2問＝0〜6点。5点以上は「あまり分かっていない＋分かっていない」より上、
+//     4点以上は「あまり分かっていない」が2問ぶん。
+//     ここより下は「だいたい分かっている」が混じるので、④（まるごと）には寄せません。
 const SORT_ORDER = ["A","B","C"];
 
-function decide(score){           // score = {A:0〜6, B:0〜6, C:0〜6}
+function decide(score, maxAnswer){ // score = {A:0〜6, B:0〜6, C:0〜6} ／ maxAnswer = 1問の最大点
   const ks = SORT_ORDER.slice();
-  if(ks.every(function(k){ return score[k] <= 2; })) return "E";
+  if(maxAnswer <= 1) return "E";
   if(ks.filter(function(k){ return score[k] >= 5; }).length >= 2) return "D";
-  const max = Math.max(score.A, score.B, score.C);
+  const max = Math.max.apply(null, ks.map(function(k){ return score[k]; }));
   const tops = ks.filter(function(k){ return score[k] === max; });
   if(tops.length > 1 && max >= 4) return "D";
   return tops[0];                 // 並んだときは SORT_ORDER の先頭が残る
@@ -421,8 +448,11 @@ function finish(){
     avg[k]   = sum[k][1]>0 ? sum[k][0]/sum[k][1] : 0;   // 1問あたりの平均（0〜3）
     score[k] = avg[k]*2;                                 // 2問ぶんに直した点（0〜6）
   });
+  // 1問ぶんの最大点。「ひとつも『あまり』『分かっていない』が無いか」を見るために使います
+  let maxAnswer = 0;
+  answers.forEach(a=>{ if(a.score!==null && a.score>maxAnswer) maxAnswer=a.score; });
 
-  const key = decide(score);
+  const key = decide(score, maxAnswer);
 
   sendLog({
     id: sessionId,
@@ -458,6 +488,9 @@ function show(key){
 }
 
 $("start").onclick=()=>{ order=buildOrder(); idx=0; answers=[]; sessionId=newId();
+  // ⚠ 2026-11-30 追加。「はじめた人」の記録。
+  //    これが無いと、最後まで答えた人しか行が立たず、途中でやめた割合が測れませんでした。
+  sendLog({ id: sessionId, event: "start", note: VERSION });
   $("intro").classList.add("hidden"); $("quiz").classList.remove("hidden"); render(); };
 $("back").onclick=()=>{ if(idx>0){ idx--; render(); } };
 $("again").onclick=()=>{ $("result").classList.add("hidden"); $("intro").classList.remove("hidden");
