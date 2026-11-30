@@ -5,9 +5,15 @@
 <!-- ⚠ キットが売れる状態になったら、下の1行を消すこと（2026-10-20 西野） -->
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>親のこと、何から？｜18の質問でわかる、はじめの一歩 ／ ことのは法務ラボ</title>
-<meta name="description" content="親の介護や終活、何から準備すればいいか分からない方へ。18の質問に答えると、いま最初に整理するとよいことが分かります。無料。ことのは法務ラボ。">
+<title>親のこと、何から？｜6つの質問でわかる、はじめの一歩 ／ ことのは法務ラボ</title>
+<meta name="description" content="親の介護や終活、何から準備すればいいか分からない方へ。6つの質問に答えると、いま最初に整理するとよいことが分かります。無料。ことのは法務ラボ。">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+
+<!-- ⚠ 2026-11-30 改訂（オーナー指示）。18問 → 6問。
+     理由：「18問だとやらない」。長さそのものが離脱の原因になっていた。
+     あわせて、個人情報などの注意書きを、はじめの画面から結果のあとへ移した
+     （はじめの画面には2行だけ残し、くわしい文は「くわしい注意書き」で開けるようにした）。
+     18問版は 02_事業部門/診断_親のこと何から/index_旧版_2026-11-30_18問.html に控えがある。 -->
 
 <!-- ⚠ 2026-11-23 追加。それまで診断ページにはGA4が入っておらず、GA4からは見えていなかった。
      測定IDはサイト本体と同じ（G-35X2N5NKJM）。GA4では「ページパス」で /shindan/ を分けて見る。
@@ -77,6 +83,15 @@
   .foot{color:var(--mute);font-size:12.5px;line-height:1.95;margin-top:26px}
   .hidden{display:none}
 </style>
+<style>
+  /* 2026-11-30 追加。はじめの画面の「くわしい注意書き」用 */
+  details.more{margin:10px 0 0}
+  details.more > summary{cursor:pointer;color:var(--mute);font-size:13.5px;list-style:none;
+                         display:inline-block;border-bottom:1px dotted var(--line)}
+  details.more > summary::-webkit-details-marker{display:none}
+  details.more > summary:hover{color:var(--gold)}
+  details.more .note{margin:10px 0 0}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -84,23 +99,29 @@
   <header>
     <img class="usagi" src="images/usagi-setsumei.png" alt="ことのはうさぎ">
     <h1>親のこと、何から？</h1>
-    <p class="lead">18の質問でわかる、はじめの一歩</p>
+    <p class="lead">6つの質問でわかる、はじめの一歩</p>
   </header>
 
   <section id="intro" class="card">
     <p style="margin-top:0">親御さんのこれからについて、気になってはいるけれど、どこから手をつければいいか分からない——。<br>
-    18の質問に答えると、<strong>いま最初に整理するとよいこと</strong>が分かります。</p>
-    <p class="note">
-      ・<strong>診断内容にかかる個人情報は取得しません。</strong>いただいた回答は、診断の改善のためにのみ活用します。<br>
+    <strong>質問は6つだけ</strong>です。答えると、<strong>いま最初に整理するとよいこと</strong>が分かります。</p>
+    <p class="note" style="margin-bottom:0">
       ・お名前・ご連絡先・金額などを入力していただくことはありません。<br>
-      ・「親御さんが危ない」「終活が必要」といったことを判定するものではありません。<br>
-      ・これは医療・心理・法律上の判断ではありません。くわしいことは、専門家や公的な窓口にご相談ください。
+      ・いただいた回答は、診断の改善のためにだけ使います。
     </p>
-    <p class="center" style="margin-bottom:0"><button class="btn" id="start">はじめる</button></p>
+    <details class="more">
+      <summary>くわしい注意書きを読む</summary>
+      <p class="note">
+        ・<strong>診断内容にかかる個人情報は取得しません。</strong><br>
+        ・「親御さんが危ない」「終活が必要」といったことを判定するものではありません。<br>
+        ・これは医療・心理・法律上の判断ではありません。くわしいことは、専門家や公的な窓口にご相談ください。
+      </p>
+    </details>
+    <p class="center" style="margin-bottom:0;margin-top:22px"><button class="btn" id="start">はじめる</button></p>
   </section>
 
   <section id="quiz" class="card hidden">
-    <div class="count"><span id="now">1</span> / 18</div>
+    <div class="count"><span id="now">1</span> / <span id="total">6</span></div>
     <div class="bar"><i id="prog"></i></div>
     <p class="q" id="qtext"></p>
     <div class="choices" id="choices"></div>
@@ -142,6 +163,19 @@
       <button class="btn ghost" id="again">もう一度やってみる</button>
     </p>
 
+    <!-- ⚠ 2026-11-30、はじめの画面からここへ移した注意書き（オーナー指示）。
+         はじめの画面には2行だけ残し、全文は「くわしい注意書き」で開けるようにしてある。 -->
+    <div class="card">
+      <h3 style="margin-top:0;font-family:var(--serif);color:var(--gold)">このチェックについて</h3>
+      <p class="note" style="margin:0">
+        ・<strong>診断内容にかかる個人情報は取得しません。</strong>いただいた回答は、診断の改善のためにのみ活用します。<br>
+        ・お名前・ご連絡先・金額などを入力していただくことはありません。<br>
+        ・「親御さんが危ない」「終活が必要」といったことを判定するものではありません。<br>
+        ・このチェックは、回答の傾向をもとに「最初に整理するとよいこと」をお伝えするものです。<br>
+        ・これは医療・心理・法律上の判断ではありません。個別のご事情については、専門家や公的な窓口にご相談ください。
+      </p>
+    </div>
+
     <div class="card">
       <h3 style="margin-top:0;font-family:var(--serif);color:var(--gold)">ことのは法務ラボについて</h3>
       <p class="note" style="margin:0">
@@ -153,12 +187,7 @@
       </p>
     </div>
 
-    <p class="foot">
-      このチェックは、回答の傾向をもとに「最初に整理するとよいこと」をお伝えするものです。
-      医療・心理・法律上の判断ではありません。
-      個別のご事情については、専門家や公的な窓口にご相談ください。<br>
-      ことのは法務ラボ
-    </p>
+    <p class="foot">ことのは法務ラボ</p>
   </section>
 
 </div>
@@ -179,6 +208,10 @@ const NOTE_URL = {
 // ⚠ 2026-11-23 オーナー決定：販売はnoteの1本。Stripeのボタンは置かない。
 //    （Stripeの決済リンクは作ってあるが、PDFの受け渡しができないため使わない）
 
+// ⚠ 2026-11-30 追加。スプレッドシートの「メモ」欄に入る印。
+//    18問版の行と6問版の行が、あとから見分けられるようにするため。
+const VERSION = "v2-6q";
+
 let sessionId = "";
 function newId(){
   return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8);
@@ -189,7 +222,7 @@ function sendLog(payload){
   //    回答の中身は、従来どおりスプレッドシートにだけ貯まる。
   try{
     if(typeof gtag === "function" && payload && payload.event){
-      gtag("event", "shindan_" + payload.event, { result: payload.result || "" });
+      gtag("event", "shindan_" + payload.event, { result: payload.result || "", version: VERSION });
     }
   }catch(e){ /* 計測に失敗しても、診断は続けます */ }
 
@@ -206,6 +239,10 @@ function sendLog(payload){
   }catch(e){ /* 記録に失敗しても、診断は続けます */ }
 }
 
+// ===== 質問 =====
+// ⚠ 18問ぶん、ぜんぶ残してあります。実際に出すのは、下の USE に並べた6つだけです。
+//    出す質問を入れ替えたいときは、USE の中のIDを差し替えてください。
+//    （1領域あたり2つずつにしてください。数が揃っていないと、領域どうしを比べられません）
 const QUESTIONS = [
   {id:"A1", area:"A", t:"親御さんが、これから先どこで、どんなふうに暮らしたいと思っているか、分かりますか？"},
   {id:"A2", area:"A", t:"お父様やお母様が、これからも大切にしたいこと・続けたいことを、知っていますか？"},
@@ -228,6 +265,13 @@ const QUESTIONS = [
   {id:"C5", area:"C", t:"親御さんが遺言書やエンディングノートを書いているかどうか、書いている場合はどこにあるかを、知っていますか？"},
   {id:"C6", area:"C", t:"お墓や納骨先について、お寺や霊園の連絡先を知っていますか？", na:"お墓や納骨先、お寺とのお付き合いはないので、当てはまらない"}
 ];
+
+// ⚠ 2026-11-30、実際に出す6つ。
+//    A（話す）＝親御さんの希望 ／ B（知る）＝いまの暮らしと相談先 ／ C（そなえる）＝お金と契約。
+//    キット①②③の中身に、いちばん近いものを2つずつ選びました。
+//    「当てはまらない」の選択肢がある質問（B6・C2・C6）は、6問版では使っていません。
+//    6問では、1つ抜けると領域の点が比べられなくなるためです。
+const USE = ["A1","A3","B1","B5","C1","C3"];
 
 const CHOICES = [
   {label:"よく分かっている", score:0},
@@ -302,11 +346,17 @@ const RESULTS = {
 
 function shuffle(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
 function buildOrder(){
-  const pool={A:shuffle(QUESTIONS.filter(q=>q.area==="A")),
-              B:shuffle(QUESTIONS.filter(q=>q.area==="B")),
-              C:shuffle(QUESTIONS.filter(q=>q.area==="C"))};
+  const pool={A:[],B:[],C:[]};
+  USE.forEach(function(id){
+    const q = QUESTIONS.find(function(x){ return x.id===id; });
+    if(q && pool[q.area]) pool[q.area].push(q);
+  });
+  ["A","B","C"].forEach(function(k){ pool[k]=shuffle(pool[k]); });
+  const rounds = Math.max(pool.A.length, pool.B.length, pool.C.length);
   const out=[];
-  for(let r=0;r<6;r++){ shuffle(["A","B","C"]).forEach(k=>out.push(pool[k][r])); }
+  for(let r=0;r<rounds;r++){
+    shuffle(["A","B","C"]).forEach(function(k){ if(pool[k][r]) out.push(pool[k][r]); });
+  }
   return out;
 }
 
@@ -316,6 +366,7 @@ const $=id=>document.getElementById(id);
 function render(){
   const q=order[idx];
   $("now").textContent=idx+1;
+  $("total").textContent=order.length;
   $("prog").style.width=((idx+1)/order.length*100)+"%";
   $("qtext").textContent=q.t;
   const box=$("choices"); box.innerHTML="";
@@ -339,25 +390,48 @@ function answer(score){
   idx++;
   if(idx<order.length){ render(); } else { finish(); }
 }
+
+// ===== 振り分けの規則（2026-11-30 改訂） =====
+// 各領域の点を「2問ぶんに直した点（0〜6点）」にそろえて比べます。
+// （1問でも「当てはまらない」で抜けたときに、領域どうしが比べられなくなるのを防ぐため）
+//
+//   ① 3つの領域ぜんぶが 2点以下 → E（いま急いで整理することはなさそう）
+//   ② 5点以上の領域が2つ以上    → D（④まるごと）
+//   ③ 最高点が2領域以上で並び、その点が4点以上 → D（④まるごと）
+//   ④ それ以外 → 最高点の領域（①話す／②知る／③そなえる）
+//      低い点で並んだときは、話す → 知る → そなえる の順にします。
+//      ⚠ この順番は西野が決めたものです。変えたいときは SORT_ORDER を書き替えてください。
+const SORT_ORDER = ["A","B","C"];
+
+function decide(score){           // score = {A:0〜6, B:0〜6, C:0〜6}
+  const ks = SORT_ORDER.slice();
+  if(ks.every(function(k){ return score[k] <= 2; })) return "E";
+  if(ks.filter(function(k){ return score[k] >= 5; }).length >= 2) return "D";
+  const max = Math.max(score.A, score.B, score.C);
+  const tops = ks.filter(function(k){ return score[k] === max; });
+  if(tops.length > 1 && max >= 4) return "D";
+  return tops[0];                 // 並んだときは SORT_ORDER の先頭が残る
+}
+
 function finish(){
   const sum={A:[0,0],B:[0,0],C:[0,0]};
   answers.forEach(a=>{ if(a.score!==null){ sum[a.area][0]+=a.score; sum[a.area][1]++; } });
-  const avg={};
-  ["A","B","C"].forEach(k=>{ avg[k]= sum[k][1]>0 ? sum[k][0]/sum[k][1] : 0; });
+  const avg={}, score={};
+  ["A","B","C"].forEach(k=>{
+    avg[k]   = sum[k][1]>0 ? sum[k][0]/sum[k][1] : 0;   // 1問あたりの平均（0〜3）
+    score[k] = avg[k]*2;                                 // 2問ぶんに直した点（0〜6）
+  });
 
-  let key;
-  if(avg.A<1 && avg.B<1 && avg.C<1){ key="E"; }
-  else{
-    const sorted=["A","B","C"].sort((x,y)=>avg[y]-avg[x]);
-    key = (avg[sorted[0]]-avg[sorted[1]] >= 0.3) ? sorted[0] : "D";
-  }
+  const key = decide(score);
+
   sendLog({
     id: sessionId,
     result: key,
     avgA: avg.A.toFixed(4), avgB: avg.B.toFixed(4), avgC: avg.C.toFixed(4),
     order: order.map(q=>q.id).join(","),
     answers: answers.map(a=>a.id+":"+(a.score===null?"na":a.score)).join(","),
-    event: "finish"
+    event: "finish",
+    note: VERSION
   });
   show(key);
 }
@@ -375,7 +449,7 @@ function show(key){
     $("ctaprice").textContent=r.price;
     const u = NOTE_URL[key] || "";
     $("ctalink").href = u || "#";
-    $("ctalink").onclick = function(){ sendLog({ id: sessionId, result: key, event: "cta" }); };
+    $("ctalink").onclick = function(){ sendLog({ id: sessionId, result: key, event: "cta", note: VERSION }); };
     if(!u){ $("ctalink").style.display="none"; } else { $("ctalink").style.display=""; }
   }else{
     $("rcta").classList.add("hidden");
