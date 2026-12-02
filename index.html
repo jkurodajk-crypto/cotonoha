@@ -98,11 +98,17 @@
   .contact{background:var(--card);border-radius:22px;padding:32px 30px;box-shadow:var(--shadow);}
   /* お問い合わせフォーム（Googleフォームの埋め込み・2026-12-02） */
   .formwrap{margin:4px 0 0;}
-  /* 高さは実測。フォームの中身は 700px幅で1175px、340px幅で1313px（2026-12-02 計測）。
-     足りないとiframeの中だけがスクロールして使いにくいので、少し余らせてある。 */
+  /* ⚠ 高さは実測（2026-12-02）。Googleフォームは外から高さを読めないので、固定するしかない。
+     フォームの中身の高さ：700px幅→1175 / 320px幅→1313 / 303px幅→1390 / 271px幅→1410。
+     足りないとiframeの中だけがスクロールして、とても使いにくい。少し余らせてある。
+     スマホでは .contact の余白も詰めて、フォームに幅を渡している。 */
   .formwrap iframe{display:block;width:100%;height:1200px;border:0;background:#fff;border-radius:14px;}
   .formalt{margin:14px 0 0 !important;font-size:13.5px;}
-  @media (max-width:600px){.formwrap iframe{height:1340px;}}
+  @media (max-width:600px){
+    .contact{padding:24px 14px;}
+    .formwrap iframe{height:1440px;}
+  }
+  @media (max-width:380px){.formwrap iframe{height:1540px;}}
   .contact p{margin:0 0 18px;font-size:15px;color:var(--mute);}
   .contact .mail{display:inline-block;font-size:17px;color:var(--ink);
                  border-bottom:1px solid var(--gold);padding-bottom:2px;word-break:break-all;}
@@ -369,7 +375,7 @@
       <div class="formwrap">
         <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfcVU2qWkdUBoHtYlAyQeehwhJQllmxBF6ruKVTYdbGEVBT9w/viewform?embedded=true" title="お問い合わせフォーム" loading="lazy">読み込んでいます…</iframe>
       </div>
-      <p class="formalt">フォームが開かないときは、<a href="https://docs.google.com/forms/d/e/1FAIpQLSfcVU2qWkdUBoHtYlAyQeehwhJQllmxBF6ruKVTYdbGEVBT9w/viewform" target="_blank" rel="noopener">こちらのページ</a>からでも送れます。</p>
+      <p class="formalt">フォームが開かないときや、せまくて書きにくいときは、<a href="https://docs.google.com/forms/d/e/1FAIpQLSfcVU2qWkdUBoHtYlAyQeehwhJQllmxBF6ruKVTYdbGEVBT9w/viewform" target="_blank" rel="noopener">こちらのページ</a>からでも送れます。</p>
       <ul>
         <li>グッズのことは、<a href="https://cotonoha.booth.pm/" target="_blank" rel="noopener">BOOTH</a> のメッセージからでも承ります</li>
         <li>記事へのご感想は、<a href="https://note.com/cotonoha_usagi" target="_blank" rel="noopener">note</a> のコメントでも読んでいます</li>
