@@ -200,10 +200,20 @@
   <div class="wrap">
     CotonohaJP<br>
     <a href="../privacy.html">Privacy Policy</a><br>
-    cotonoha.houme.labo@gmail.com
+    <a data-m="Y290b25vaGEuaG91bWUubGFib0BnbWFpbC5jb20=" href="#" style="color:inherit;">Contact</a>
     <br><a class="lang" href="../">日本語</a>
   </div>
 </footer>
+
+<!-- ⚠ 2026-12-02：画面にメールアドレスを出さない（営業メール・身に覚えのない登録確認メールが届いたため）。
+     本文には入れず、読み込んだときに組み立てる。JSが切られている人には noscript の崩した形を出す。 -->
+<script>
+(function(){var a=document.querySelectorAll("[data-m]");for(var i=0;i<a.length;i++){
+  var e=a[i],v="";try{v=atob(e.getAttribute("data-m"));}catch(x){continue;}
+  e.setAttribute("href","mailto:"+v);
+  if(e.getAttribute("data-show")==="1"){e.textContent=v;}
+}})();
+</script>
 
 </body>
 </html>

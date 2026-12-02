@@ -79,7 +79,7 @@
   <p>If this policy changes, the new version will appear on this page.</p>
 
   <h3>7. Contact</h3>
-  <p><a href="mailto:cotonoha.houme.labo@gmail.com">cotonoha.houme.labo@gmail.com</a></p>
+  <p><a data-m="Y290b25vaGEuaG91bWUubGFib0BnbWFpbC5jb20=" data-show="1" href="#">メールでのお問い合わせ</a><noscript><br><span>cotonoha.houme.labo（アットマーク）gmail.com</span></noscript></p>
   <p>You can also message us through our Etsy shop, CotonohaJP.</p>
 
   <p class="date">Effective 21 August 2026</p>
@@ -121,7 +121,7 @@
   <p>内容を変更する場合は、このページに掲載します。</p>
 
   <h3>7. お問い合わせ</h3>
-  <p><a href="mailto:cotonoha.houme.labo@gmail.com">cotonoha.houme.labo@gmail.com</a></p>
+  <p><a data-m="Y290b25vaGEuaG91bWUubGFib0BnbWFpbC5jb20=" data-show="1" href="#">メールでのお問い合わせ</a><noscript><br><span>cotonoha.houme.labo（アットマーク）gmail.com</span></noscript></p>
   <p>Etsyショップ「CotonohaJP」のメッセージ機能からでも承ります。</p>
 
   <p class="date">制定日：2026年8月21日</p>
@@ -133,6 +133,16 @@
     <a href="index.html">Cotonoha</a>
   </div>
 </footer>
+
+<!-- ⚠ 2026-12-02：画面にメールアドレスを出さない（営業メール・身に覚えのない登録確認メールが届いたため）。
+     本文には入れず、読み込んだときに組み立てる。JSが切られている人には noscript の崩した形を出す。 -->
+<script>
+(function(){var a=document.querySelectorAll("[data-m]");for(var i=0;i<a.length;i++){
+  var e=a[i],v="";try{v=atob(e.getAttribute("data-m"));}catch(x){continue;}
+  e.setAttribute("href","mailto:"+v);
+  if(e.getAttribute("data-show")==="1"){e.textContent=v;}
+}})();
+</script>
 
 </body>
 </html>
