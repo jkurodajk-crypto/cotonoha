@@ -98,9 +98,11 @@
   .contact{background:var(--card);border-radius:22px;padding:32px 30px;box-shadow:var(--shadow);}
   /* お問い合わせフォーム（Googleフォームの埋め込み・2026-12-02） */
   .formwrap{margin:4px 0 0;}
-  .formwrap iframe{display:block;width:100%;height:1040px;border:0;background:#fff;border-radius:14px;}
+  /* 高さは実測。フォームの中身は 700px幅で1175px、340px幅で1313px（2026-12-02 計測）。
+     足りないとiframeの中だけがスクロールして使いにくいので、少し余らせてある。 */
+  .formwrap iframe{display:block;width:100%;height:1200px;border:0;background:#fff;border-radius:14px;}
   .formalt{margin:14px 0 0 !important;font-size:13.5px;}
-  @media (max-width:600px){.formwrap iframe{height:1180px;}}
+  @media (max-width:600px){.formwrap iframe{height:1340px;}}
   .contact p{margin:0 0 18px;font-size:15px;color:var(--mute);}
   .contact .mail{display:inline-block;font-size:17px;color:var(--ink);
                  border-bottom:1px solid var(--gold);padding-bottom:2px;word-break:break-all;}
