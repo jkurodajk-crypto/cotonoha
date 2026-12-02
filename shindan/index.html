@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<link rel="canonical" href="https://cotonoha.link/shindan/">
 <!-- ⚠ 2026-11-30、noindex を外した（オーナー指示「診断ページは検索にだして」）。
      2026-10-20 に「キットが売れる状態になったら消すこと」と書いていた条件が満たされたため。
      sitemap.xml にも /shindan/ を足してある。 -->
@@ -19,6 +20,10 @@
 <!-- ⚠ 2026-11-23 追加。それまで診断ページにはGA4が入っておらず、GA4からは見えていなかった。
      測定IDはサイト本体と同じ（G-35X2N5NKJM）。GA4では「ページパス」で /shindan/ を分けて見る。
      回答そのものは、従来どおりスプレッドシート（Apps Script）に貯まる。GA4には回答内容を送らない。 -->
+<!-- ⚠⚠ この gtag.js を消さないこと（2026-12-02）
+     Google Search Console の所有権確認が、このGoogleアナリティクスのコード経由で通っている。
+     消すと cotonoha.link の所有権が外れ、検索への登録申請もサイトマップの送信もできなくなる。
+     計測ID G-35X2N5NKJM。確認したのはオーナー本人（HTMLファイルではなくアナリティクス経由）。 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-35X2N5NKJM"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
