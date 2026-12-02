@@ -105,10 +105,16 @@
   .formwrap iframe{display:block;width:100%;height:1200px;border:0;background:#fff;border-radius:14px;}
   .formalt{margin:14px 0 0 !important;font-size:13.5px;}
   @media (max-width:600px){
-    .contact{padding:24px 14px;}
+    .contact{padding:24px 10px;}
     .formwrap iframe{height:1440px;}
   }
-  @media (max-width:380px){.formwrap iframe{height:1540px;}}
+  /* ⚠ Googleフォームの中身には最小の幅がある。せますぎると枠の中が横にスクロールする。
+     小さい画面では囲みの左右をほぼ無くして、フォームに幅を渡す（2026-12-02 実機で確認） */
+  @media (max-width:380px){
+    .contact{padding:22px 4px;}
+    .formwrap iframe{height:1540px;}
+    .contact > p:first-child, .formalt, .contact ul, .contact p:last-child{padding-left:10px;padding-right:10px;}
+  }
   .contact p{margin:0 0 18px;font-size:15px;color:var(--mute);}
   .contact .mail{display:inline-block;font-size:17px;color:var(--ink);
                  border-bottom:1px solid var(--gold);padding-bottom:2px;word-break:break-all;}
