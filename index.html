@@ -96,6 +96,11 @@
   .newsmore a{color:var(--mute);border-bottom:1px solid var(--line);}
 
   .contact{background:var(--card);border-radius:22px;padding:32px 30px;box-shadow:var(--shadow);}
+  /* お問い合わせフォーム（Googleフォームの埋め込み・2026-12-02） */
+  .formwrap{margin:4px 0 0;}
+  .formwrap iframe{display:block;width:100%;height:1040px;border:0;background:#fff;border-radius:14px;}
+  .formalt{margin:14px 0 0 !important;font-size:13.5px;}
+  @media (max-width:600px){.formwrap iframe{height:1180px;}}
   .contact p{margin:0 0 18px;font-size:15px;color:var(--mute);}
   .contact .mail{display:inline-block;font-size:17px;color:var(--ink);
                  border-bottom:1px solid var(--gold);padding-bottom:2px;word-break:break-all;}
@@ -355,12 +360,14 @@
     </div>
   </section>
 
-  <section>
+  <section id="contact">
     <h2>お問い合わせ</h2>
     <div class="contact">
       <p>ご感想、ご相談、お仕事のご依頼など、こちらへどうぞ。</p>
-      <a class="mail" data-m="Y290b25vaGEuaG91bWUubGFib0BnbWFpbC5jb20=" href="#">メールを書く</a>
-      <noscript><span style="font-size:14px;color:#6b6257;">cotonoha.houme.labo（アットマーク）gmail.com</span></noscript>
+      <div class="formwrap">
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfcVU2qWkdUBoHtYlAyQeehwhJQllmxBF6ruKVTYdbGEVBT9w/viewform?embedded=true" title="お問い合わせフォーム" loading="lazy">読み込んでいます…</iframe>
+      </div>
+      <p class="formalt">フォームが開かないときは、<a href="https://docs.google.com/forms/d/e/1FAIpQLSfcVU2qWkdUBoHtYlAyQeehwhJQllmxBF6ruKVTYdbGEVBT9w/viewform" target="_blank" rel="noopener">こちらのページ</a>からでも送れます。</p>
       <ul>
         <li>グッズのことは、<a href="https://cotonoha.booth.pm/" target="_blank" rel="noopener">BOOTH</a> のメッセージからでも承ります</li>
         <li>記事へのご感想は、<a href="https://note.com/cotonoha_usagi" target="_blank" rel="noopener">note</a> のコメントでも読んでいます</li>
@@ -375,20 +382,11 @@
   <div class="wrap">
     Cotonoha ／ ことのは法務ラボ<br>
     <a href="privacy.html">プライバシーポリシー</a><br>
-    <a data-m="Y290b25vaGEuaG91bWUubGFib0BnbWFpbC5jb20=" href="#" style="color:inherit;">お問い合わせ</a>
+    <a href="#contact" style="color:inherit;">お問い合わせ</a>
     <br><a class="lang" href="en/">English</a>
   </div>
 </footer>
 
-<!-- ⚠ 2026-12-02：画面にメールアドレスを出さない（営業メール・身に覚えのない登録確認メールが届いたため）。
-     本文には入れず、読み込んだときに組み立てる。JSが切られている人には noscript の崩した形を出す。 -->
-<script>
-(function(){var a=document.querySelectorAll("[data-m]");for(var i=0;i<a.length;i++){
-  var e=a[i],v="";try{v=atob(e.getAttribute("data-m"));}catch(x){continue;}
-  e.setAttribute("href","mailto:"+v);
-  if(e.getAttribute("data-show")==="1"){e.textContent=v;}
-}})();
-</script>
 
 </body>
 </html>
