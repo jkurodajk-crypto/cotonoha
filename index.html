@@ -247,11 +247,13 @@
   /* 場面ボタン3つ（小さく） */
   .scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;
     margin:22px 0 0;max-width:430px;}
-  .scenes a{display:block;text-align:center;padding:11px 6px;border-radius:13px;
+  .scenes a{display:block;text-align:center;padding:0 0 10px;border-radius:13px;overflow:hidden;
     background:rgba(255,255,255,.92);border:1px solid var(--line);
     font-size:13.5px;color:var(--ink);box-shadow:0 1px 2px rgba(120,95,60,.06);
     transition:background .14s,transform .14s;}
   .scenes a:hover{background:#fff;transform:translateY(-2px);}
+  .scenes a img{width:100%;height:58px;object-fit:cover;display:block;
+                border-bottom:1px solid var(--line);margin-bottom:8px;}
   .scenes a b{display:block;font-weight:600;font-size:14.5px;letter-spacing:.04em;}
   .scenes a span{display:block;font-size:11px;color:var(--mute);margin-top:2px;}
   @media(max-width:420px){ .scenes{grid-template-columns:1fr 1fr;max-width:none;} }
@@ -298,9 +300,9 @@
     <p class="freeno">費用はかかりません。お名前も、ご連絡先も、入力していただくことはありません。</p>
 
     <div class="scenes">
-      <a href="shindan/"><b>入院</b><span>急に決まったとき</span></a>
-      <a href="shindan/"><b>実家</b><span>帰ったときに</span></a>
-      <a href="shindan/"><b>お金</b><span>どこに何があるか</span></a>
+      <a href="shindan/"><img src="images/scene-nyuin.jpg" alt="" loading="lazy"><b>入院</b><span>急に決まったとき</span></a>
+      <a href="shindan/"><img src="images/scene-jikka.jpg" alt="" loading="lazy"><b>実家</b><span>帰ったときに</span></a>
+      <a href="shindan/"><img src="images/scene-okane.jpg" alt="" loading="lazy"><b>お金</b><span>どこに何があるか</span></a>
     </div>
   </div>
 </section>
