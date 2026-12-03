@@ -110,6 +110,15 @@
            transition:transform .16s;}
   .words a:hover{transform:translateY(-4px);}
   .words img{width:100%;display:block;}
+  /* 困りごと棚の一覧（2026-12-03） */
+  .shelf{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(min-width:620px){ .shelf{grid-template-columns:repeat(3,1fr);} }
+  .shelf a{display:block;background:var(--card);border-radius:16px;overflow:hidden;
+           box-shadow:var(--shadow);transition:transform .16s;padding-bottom:14px;}
+  .shelf a:hover{transform:translateY(-4px);}
+  .shelf img{width:100%;display:block;border-bottom:1px solid var(--line);}
+  .shelf b{display:block;margin:12px 14px 0;font-size:15px;}
+  .shelf span{display:block;margin:4px 14px 0;font-size:12.5px;color:var(--mute);line-height:1.7;}
   .wcap{color:var(--mute);font-size:14px;margin:22px 0 24px;text-align:center;}
 
   .friends{display:grid;gap:18px;}
@@ -141,6 +150,34 @@
 
 <div class="wrap">
 
+
+<!--TABI_START-->
+  <section>
+    <h2>Printable sheets for Japan</h2>
+    <div class="shelf">
+      <a href="https://www.etsy.com/shop/CotonohaJP" target="_blank" rel="noopener">
+        <img src="../images/shop-05.png" alt="Japan Food Allergy Cards" loading="lazy">
+        <b>Food Allergy Cards</b><span>29 allergen words, in Japanese</span></a>
+      <a href="https://www.etsy.com/shop/CotonohaJP" target="_blank" rel="noopener">
+        <img src="../images/shop-06.png" alt="Halal Travel Words for Japan" loading="lazy">
+        <b>Halal Travel Words</b><span>41 words to read on a label</span></a>
+      <a href="https://www.etsy.com/shop/CotonohaJP" target="_blank" rel="noopener">
+        <img src="../images/shop-08.png" alt="Japan Point and Reply Cards" loading="lazy">
+        <b>Point and Reply Cards</b><span>26 cards, and a page of replies</span></a>
+      <a href="https://www.etsy.com/shop/CotonohaJP" target="_blank" rel="noopener">
+        <img src="../images/shop-10.png" alt="Japan Emoji Quiz" loading="lazy">
+        <b>Japan Emoji Quiz</b><span>24 puzzles, answers with romaji</span></a>
+      <a href="https://www.etsy.com/shop/CotonohaJP" target="_blank" rel="noopener">
+        <img src="../images/shop-13.png" alt="Japanese New Year Game Pack" loading="lazy">
+        <b>New Year Game Pack</b><span>A face game, karuta and a quiz</span></a>
+    </div>
+    <p class="wcap">Printable PDFs, A4 and US Letter in every file. Made in Japan, checked by a person.</p>
+    <div class="chips">
+      <a class="chip" href="https://www.etsy.com/shop/CotonohaJP" target="_blank" rel="noopener">
+        <i class="dot"></i><div><b>Etsy</b><span>CotonohaJP &mdash; instant download, worldwide</span></div></a>
+    </div>
+  </section>
+<!--TABI_END-->
   <section>
     <h2>The words</h2>
     <div class="words">
@@ -150,7 +187,7 @@
       <a href="https://www.etsy.com/shop/CotonohaJP" target="_blank" rel="noopener"><img src="../images/word-ma.jpg" alt="Ma print"></a>
     </div>
     <p class="wcap">Seven Japanese words, each with its meaning and a quiet line of our own.<br>
-       Printable wall art, sized for an 8x10 frame.</p>
+       Printable wall art, sized for an 8x10 frame. The shop also carries them as a set of three.</p>
     <div class="chips">
       <a class="chip" href="https://www.etsy.com/shop/CotonohaJP" target="_blank" rel="noopener">
         <i class="dot"></i><div><b>Etsy</b><span>CotonohaJP — instant download, worldwide</span></div></a>
@@ -158,12 +195,6 @@
         <i class="dot"></i><div><b>Pinterest</b><span>the words, one at a time</span></div></a>
     </div>
   </section>
-
-<!--TABI_START-->
-<!-- ⚠ 困りごと解決の棚（商品5・6・8・9・10・12・13ほか）は、ここに入れる。
-     2026-11-24 時点では商品が未完成のため、場所だけ空けてある。
-     出来た商品から、この印の間に節を1つ足していく。 -->
-<!--TABI_END-->
 
   <section>
     <h2>About CotonohaJP</h2>
