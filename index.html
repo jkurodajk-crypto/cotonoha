@@ -271,7 +271,10 @@
   .bandhead h2{display:block;text-align:center;font-size:22px;margin:0;}
   .bandhead p{margin:8px 0 26px;color:var(--mute);font-size:14.5px;}
   /* ノートの表紙（PDFの1ページ目・2026-12-03） */
-  .notecover{width:100%;display:block;border-radius:12px;border:1px solid var(--line);
+  /* ⚠ A4の表紙をそのまま出すと1枚630px近くになり、節が3000pxになった。
+     上の方（題名とうさぎ）だけを見せる（2026-12-03 実測して調整） */
+  .notecover{width:100%;height:168px;object-fit:cover;object-position:50% 12%;
+             display:block;border-radius:12px;border:1px solid var(--line);
              margin:0 0 14px;box-shadow:0 2px 8px rgba(120,95,60,.08);}
 </style>
 </head>
