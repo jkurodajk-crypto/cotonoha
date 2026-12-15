@@ -230,10 +230,13 @@ const NOTE_URL = {
 const VERSION = "v2-6q";
 
 let sessionId = "";
+// ⚠ 2026-12-15 追加。何問目まで答えたかを数えるためだけの値。
+//    「戻る」で同じ問に二度答えても、一度しか送らないようにするため。
+let maxAnswered = 0;
 function newId(){
   return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8);
 }
-function sendLog(payload){
+function sendLog(payload, gaOnly){
   // ⚠ GA4にも同じ出来事だけを送る（2026-11-23 追加）。
   //    送るのは「何が起きたか」と「どの結果だったか」だけ。回答そのものは送らない。
   //    回答の中身は、従来どおりスプレッドシートにだけ貯まる。
@@ -243,6 +246,9 @@ function sendLog(payload){
     }
   }catch(e){ /* 計測に失敗しても、診断は続けます */ }
 
+  // ⚠ 2026-12-15 追加。gaOnly のときは GA4 にだけ送る。
+  //    何問目まで行ったかは、スプレッドシートには入れない（1人につき6行増えて読みにくくなるため）。
+  if(gaOnly) return;
   if(!LOG_URL) return;
   try{
     fetch(LOG_URL, {
@@ -415,6 +421,13 @@ function render(){
 function answer(score){
   answers[idx]={id:order[idx].id, area:order[idx].area, score:score};
   idx++;
+  // ⚠ 2026-12-15 追加。何問目まで答えたかの記録。
+  //    これが無いと、6問のどこでやめたかが分かりませんでした（start と finish の2点だけだった）。
+  //    送るのは問番号だけ。回答の中身は送りません。
+  if(idx > maxAnswered){
+    maxAnswered = idx;
+    sendLog({ id: sessionId, event: "q" + idx, note: VERSION }, true);
+  }
   if(idx<order.length){ render(); } else { finish(); }
 }
 
@@ -497,7 +510,7 @@ function show(key){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-$("start").onclick=()=>{ order=buildOrder(); idx=0; answers=[]; sessionId=newId();
+$("start").onclick=()=>{ order=buildOrder(); idx=0; answers=[]; sessionId=newId(); maxAnswered=0;
   // ⚠ 2026-11-30 追加。「はじめた人」の記録。
   //    これが無いと、最後まで答えた人しか行が立たず、途中でやめた割合が測れませんでした。
   sendLog({ id: sessionId, event: "start", note: VERSION });
